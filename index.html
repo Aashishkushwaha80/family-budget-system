@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Family Budget Dashboard</title>
+
+
+    <link rel="stylesheet"
+          href="style.css">
+
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+
+<body>
+
+
+<div class="app">
+
+
+<!-- ================= SIDEBAR ================= -->
+
+<aside class="sidebar">
+
+
+    <div class="logo">
+
+        <i class="fa-solid fa-wallet"></i>
+
+        <span>Family Budget</span>
+
+    </div>
+
+
+    <nav>
+
+
+        <a href="#"
+           class="active"
+           onclick="changeSection('dashboard',this)">
+
+            <i class="fa-solid fa-house"></i>
+
+            <span>Dashboard</span>
+
+        </a>
+
+
+        <a href="#"
+           onclick="changeSection('transactions',this)">
+
+            <i class="fa-solid fa-money-bill-transfer"></i>
+
+            <span>Transactions</span>
+
+        </a>
+
+
+        <a href="#"
+           onclick="changeSection('budget',this)">
+
+            <i class="fa-solid fa-bullseye"></i>
+
+            <span>Budget</span>
+
+        </a>
+
+
+        <a href="#"
+           onclick="changeSection('members',this)">
+
+            <i class="fa-solid fa-users"></i>
+
+            <span>Family Members</span>
+
+        </a>
+
+
+        <a href="#"
+           onclick="changeSection('reports',this)">
+
+            <i class="fa-solid fa-chart-column"></i>
+
+            <span>Reports</span>
+
+        </a>
+
+
+    </nav>
+
+
+    <div class="sidebar-bottom">
+
+
+        <button onclick="toggleDarkMode()">
+
+            <i class="fa-solid fa-moon"></i>
+
+            <span>Dark Mode</span>
+
+        </button>
+
+
+        <button onclick="logout()">
+
+            <i class="fa-solid fa-right-from-bracket"></i>
+
+            <span>Logout</span>
+
+        </button>
+
+
+    </div>
+
+
+</aside>
+
+
+
+<!-- ================= MAIN ================= -->
+
+<main class="main">
+
+
+<header>
+
+
+    <div>
+
+        <h1>
+            Welcome,
+            <span id="userName">User</span>
+            👋
+        </h1>
+
+        <p>
+            Manage your family's finances smarter.
+        </p>
+
+    </div>
+
+
+    <div class="header-right">
+
+
+        <button class="notification-btn"
+                onclick="showBudgetAlert()">
+
+            <i class="fa-solid fa-bell"></i>
+
+            <span id="notificationDot"></span>
+
+        </button>
+
+
+        <div class="avatar"
+             id="avatar">
+
+            U
+
+        </div>
+
+
+        <div class="profile-info">
+
+            <strong id="profileName">
+                User
+            </strong>
+
+            <small>
+                Family Manager
+            </small>
+
+        </div>
+
+
+    </div>
+
+
+</header>
+
+
+
+<!-- ================= CONTROLS ================= -->
+
+<div class="top-controls">
+
+
+    <div class="month-control">
+
+        <label>
+
+            <i class="fa-regular fa-calendar"></i>
+
+            Select Month
+
+        </label>
+
+
+        <input type="month"
+               id="monthFilter"
+               onchange="updateDashboard()">
+
+    </div>
+
+
+    <div class="action-buttons">
+
+
+        <button class="income-btn"
+                onclick="openIncomeModal()">
+
+            <i class="fa-solid fa-plus"></i>
+
+            Income
+
+        </button>
+
+
+        <button class="expense-btn"
+                onclick="openExpenseModal()">
+
+            <i class="fa-solid fa-minus"></i>
+
+            Expense
+
+        </button>
+
+
+    </div>
+
+
+</div>
+
+
+
+<!-- ================= SUMMARY ================= -->
+
+<section class="cards">
+
+
+    <div class="card">
+
+        <div class="card-icon income">
+
+            <i class="fa-solid fa-arrow-trend-up"></i>
+
+        </div>
+
+
+        <div>
+
+            <span>Total Income</span>
+
+            <h2 id="totalIncome">₹0</h2>
+
+            <small>This month</small>
+
+        </div>
+
+    </div>
+
+
+
+    <div class="card">
+
+        <div class="card-icon expense">
+
+            <i class="fa-solid fa-arrow-trend-down"></i>
+
+        </div>
+
+
+        <div>
+
+            <span>Total Expenses</span>
+
+            <h2 id="totalExpense">₹0</h2>
+
+            <small>This month</small>
+
+        </div>
+
+    </div>
+
+
+
+    <div class="card">
+
+        <div class="card-icon balance">
+
+            <i class="fa-solid fa-wallet"></i>
+
+        </div>
+
+
+        <div>
+
+            <span>Balance</span>
+
+            <h2 id="balance">₹0</h2>
+
+            <small>Income - Expense</small>
+
+        </div>
+
+    </div>
+
+
+
+    <div class="card">
+
+        <div class="card-icon budget">
+
+            <i class="fa-solid fa-bullseye"></i>
+
+        </div>
+
+
+        <div>
+
+            <span>Monthly Budget</span>
+
+            <h2 id="monthlyBudget">
+                ₹40,000
+            </h2>
+
+            <small id="budgetStatus">
+                0% used
+            </small>
+
+        </div>
+
+    </div>
+
+
+</section>
+
+
+
+<!-- ================= ALERT ================= -->
+
+<div id="budgetAlert"
+     class="budget-alert hidden">
+
+
+    <i class="fa-solid fa-triangle-exclamation"></i>
+
+
+    <div>
+
+        <strong>Budget Alert</strong>
+
+        <p id="budgetAlertText">
+            You are close to your budget.
+        </p>
+
+    </div>
+
+
+    <button onclick="hideBudgetAlert()">
+        ×
+    </button>
+
+
+</div>
+
+
+
+<!-- ================= DASHBOARD ================= -->
+
+<section id="dashboard"
+         class="page-section">
+
+
+    <div class="chart-grid">
+
+
+        <div class="panel">
+
+
+            <div class="panel-title">
+
+                <div>
+
+                    <h3>
+                        Expense Breakdown
+                    </h3>
+
+                    <p>
+                        Category-wise spending
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="chart-box">
+
+                <canvas id="expenseChart"></canvas>
+
+            </div>
+
+
+        </div>
+
+
+
+        <div class="panel">
+
+
+            <div class="panel-title">
+
+                <div>
+
+                    <h3>
+                        Income vs Expense
+                    </h3>
+
+                    <p>
+                        Monthly financial performance
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="chart-box">
+
+                <canvas id="incomeExpenseChart"></canvas>
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- SAVINGS -->
+
+    <div class="panel">
+
+
+        <div class="panel-title">
+
+
+            <div>
+
+                <h3>
+                    Savings Goal 🎯
+                </h3>
+
+                <p>
+                    Track your family's savings target
+                </p>
+
+            </div>
+
+
+            <button class="outline-btn"
+                    onclick="setSavingsGoal()">
+
+                Set Goal
+
+            </button>
+
+
+        </div>
+
+
+        <div class="saving-info">
+
+
+            <div>
+
+                <span>Target</span>
+
+                <strong id="savingTarget">
+                    ₹1,00,000
+                </strong>
+
+            </div>
+
+
+            <div>
+
+                <span>Current Savings</span>
+
+                <strong id="currentSavings">
+                    ₹0
+                </strong>
+
+            </div>
+
+
+            <div>
+
+                <span>Progress</span>
+
+                <strong id="savingPercentage">
+                    0%
+                </strong>
+
+            </div>
+
+
+        </div>
+
+
+        <div class="large-progress">
+
+            <div id="savingProgress"></div>
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- RECENT -->
+
+    <div class="panel">
+
+
+        <div class="panel-title">
+
+
+            <div>
+
+                <h3>
+                    Recent Transactions
+                </h3>
+
+                <p>
+                    Latest financial activities
+                </p>
+
+            </div>
+
+
+            <button class="outline-btn"
+                    onclick="changeSection('transactions')">
+
+                View All
+
+            </button>
+
+
+        </div>
+
+
+        <div id="recentTransactions"></div>
+
+
+    </div>
+
+
+</section>
+
+
+
+<!-- ================= TRANSACTIONS ================= -->
+
+<section id="transactions"
+         class="page-section hidden-section">
+
+
+<div class="panel">
+
+
+    <div class="panel-title">
+
+        <div>
+
+            <h3>
+                Transactions
+            </h3>
+
+            <p>
+                Manage all income and expenses
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="filters">
+
+
+        <input type="text"
+               id="searchTransaction"
+               placeholder="🔎 Search..."
+               oninput="renderTransactions()">
+
+
+        <select id="filterType"
+                onchange="renderTransactions()">
+
+            <option value="all">
+                All Types
+            </option>
+
+            <option value="income">
+                Income
+            </option>
+
+            <option value="expense">
+                Expense
+            </option>
+
+        </select>
+
+
+        <select id="filterCategory"
+                onchange="renderTransactions()">
+
+            <option value="all">
+                All Categories
+            </option>
+
+            <option>Food</option>
+            <option>Bills</option>
+            <option>Education</option>
+            <option>Transport</option>
+            <option>Medical</option>
+            <option>Shopping</option>
+            <option>Entertainment</option>
+            <option>Salary</option>
+            <option>Business</option>
+
+        </select>
+
+
+    </div>
+
+
+    <div class="table-container">
+
+
+        <table>
+
+
+            <thead>
+
+            <tr>
+
+                <th>Date</th>
+
+                <th>Type</th>
+
+                <th>Category</th>
+
+                <th>Member</th>
+
+                <th>Description</th>
+
+                <th>Amount</th>
+
+                <th>Action</th>
+
+            </tr>
+
+            </thead>
+
+
+            <tbody id="transactionTable"></tbody>
+
+
+        </table>
+
+
+    </div>
+
+
+</div>
+
+
+</section>
+
+
+
+<!-- ================= BUDGET ================= -->
+
+<section id="budget"
+         class="page-section hidden-section">
+
+
+<div class="panel">
+
+
+    <div class="panel-title">
+
+        <div>
+
+            <h3>
+                Budget Management
+            </h3>
+
+            <p>
+                Control your family's spending
+            </p>
+
+        </div>
+
+
+        <button class="outline-btn"
+                onclick="setBudget()">
+
+            Change Budget
+
+        </button>
+
+    </div>
+
+
+    <div class="big-budget">
+
+        <span>
+            Monthly Budget
+        </span>
+
+        <strong id="budgetLarge">
+            ₹40,000
+        </strong>
+
+    </div>
+
+
+    <div id="fullBudgetList"></div>
+
+
+</div>
+
+
+</section>
+
+
+
+<!-- ================= MEMBERS ================= -->
+
+<section id="members"
+         class="page-section hidden-section">
+
+
+<div class="panel">
+
+
+    <div class="panel-title">
+
+        <div>
+
+            <h3>
+                Family Members
+            </h3>
+
+            <p>
+                Manage family members
+            </p>
+
+        </div>
+
+
+        <button class="outline-btn"
+                onclick="addMember()">
+
+            + Add Member
+
+        </button>
+
+    </div>
+
+
+    <div class="members"
+         id="membersList"></div>
+
+
+</div>
+
+
+</section>
+
+
+
+<!-- ================= REPORT ================= -->
+
+<section id="reports"
+         class="page-section hidden-section">
+
+
+<div class="panel">
+
+
+    <div class="panel-title">
+
+        <div>
+
+            <h3>
+                Financial Report
+            </h3>
+
+            <p>
+                Complete monthly summary
+            </p>
+
+        </div>
+
+
+        <button class="outline-btn"
+                onclick="printReport()">
+
+            <i class="fa-solid fa-print"></i>
+
+            Print Report
+
+        </button>
+
+    </div>
+
+
+    <div id="reportSummary"></div>
+
+
+</div>
+
+
+</section>
+
+
+</main>
+
+</div>
+
+
+
+<!-- ================= INCOME MODAL ================= -->
+
+<div class="modal"
+     id="incomeModal">
+
+
+<div class="modal-box">
+
+
+    <div class="modal-header">
+
+        <h2>
+            Add Income
+        </h2>
+
+        <button onclick="closeIncomeModal()">
+            ×
+        </button>
+
+    </div>
+
+
+    <form id="incomeForm">
+
+
+        <input type="hidden"
+               id="incomeEditId">
+
+
+        <label>
+            Amount
+        </label>
+
+        <input type="number"
+               id="incomeAmount"
+               placeholder="₹ Enter amount"
+               required>
+
+
+        <label>
+            Source
+        </label>
+
+        <select id="incomeCategory"
+                required>
+
+            <option value="">
+                Select source
+            </option>
+
+            <option>Salary</option>
+
+            <option>Business</option>
+
+            <option>Freelancing</option>
+
+            <option>Investment</option>
+
+            <option>Other</option>
+
+        </select>
+
+
+        <label>
+            Family Member
+        </label>
+
+        <select id="incomeMember"
+                required></select>
+
+
+        <label>
+            Date
+        </label>
+
+        <input type="date"
+               id="incomeDate"
+               required>
+
+
+        <label>
+            Description
+        </label>
+
+        <input type="text"
+               id="incomeDescription"
+               placeholder="Description">
+
+
+        <button class="save-income">
+            Save Income
+        </button>
+
+
+    </form>
+
+
+</div>
+
+</div>
+
+
+
+<!-- ================= EXPENSE MODAL ================= -->
+
+<div class="modal"
+     id="expenseModal">
+
+
+<div class="modal-box">
+
+
+    <div class="modal-header">
+
+        <h2>
+            Add Expense
+        </h2>
+
+        <button onclick="closeExpenseModal()">
+            ×
+        </button>
+
+    </div>
+
+
+    <form id="expenseForm">
+
+
+        <input type="hidden"
+               id="expenseEditId">
+
+
+        <label>
+            Amount
+        </label>
+
+        <input type="number"
+               id="expenseAmount"
+               placeholder="₹ Enter amount"
+               required>
+
+
+        <label>
+            Category
+        </label>
+
+        <select id="expenseCategory"
+                required>
+
+            <option value="">
+                Select category
+            </option>
+
+            <option>Food</option>
+
+            <option>Bills</option>
+
+            <option>Education</option>
+
+            <option>Transport</option>
+
+            <option>Medical</option>
+
+            <option>Shopping</option>
+
+            <option>Entertainment</option>
+
+            <option>Other</option>
+
+        </select>
+
+
+        <label>
+            Family Member
+        </label>
+
+        <select id="expenseMember"
+                required></select>
+
+
+        <label>
+            Date
+        </label>
+
+        <input type="date"
+               id="expenseDate"
+               required>
+
+
+        <label>
+            Description
+        </label>
+
+        <input type="text"
+               id="expenseDescription"
+               placeholder="Description">
+
+
+        <button class="save-expense">
+            Save Expense
+        </button>
+
+
+    </form>
+
+
+</div>
+
+</div>
+
+
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
+<div class="profile-section">
+
+    <img id="profilePhoto"
+         src="C:\Users\aashi\OneDrive\Pictures\Acer\2025_Acer_Consumer_Default_3840x2400.jpg"
+         alt="Profile Photo"
+         class="profile-img">
+
+    <input type="file"
+           id="profilePhotoInput"
+           accept="image/*">
+
+    <h3 id="profileName">User Name</h3>
+
+</div>

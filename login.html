@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Family Budget - Login</title>
+
+    <link rel="stylesheet"
+          href="style.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+
+<body class="auth-body">
+
+
+<div class="auth-container">
+
+
+    <!-- LEFT SIDE -->
+
+    <div class="auth-left">
+
+        <div class="auth-brand">
+
+            <i class="fa-solid fa-wallet"></i>
+
+            <span>Family Budget</span>
+
+        </div>
+
+
+        <h1>
+            Manage Your Family
+            <span>Finances Smarter.</span>
+        </h1>
+
+
+        <p>
+            Track income, expenses, savings and
+            family budgets from one simple dashboard.
+        </p>
+
+
+        <div class="auth-features">
+
+            <div>
+                <i class="fa-solid fa-chart-pie"></i>
+                <span>Smart Financial Analytics</span>
+            </div>
+
+            <div>
+                <i class="fa-solid fa-bullseye"></i>
+                <span>Track Your Savings Goals</span>
+            </div>
+
+            <div>
+                <i class="fa-solid fa-users"></i>
+                <span>Manage Family Members</span>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- RIGHT SIDE -->
+
+    <div class="auth-card">
+
+
+        <!-- LOGIN -->
+
+        <div id="loginBox">
+
+            <h2>Welcome Back 👋</h2>
+
+            <p class="auth-subtitle">
+                Login to your family budget account
+            </p>
+
+
+            <form id="loginForm">
+
+
+                <label>Email</label>
+
+                <div class="input-box">
+
+                    <i class="fa-solid fa-envelope"></i>
+
+                    <input
+                        type="email"
+                        id="loginEmail"
+                        placeholder="Enter your email"
+                        required>
+
+                </div>
+
+
+                <label>Password</label>
+
+                <div class="input-box">
+
+                    <i class="fa-solid fa-lock"></i>
+
+                    <input
+                        type="password"
+                        id="loginPassword"
+                        placeholder="Enter your password"
+                        required>
+
+                </div>
+
+
+                <button type="submit"
+                        class="auth-btn">
+
+                    Login
+
+                </button>
+
+
+            </form>
+
+
+            <p class="switch-text">
+
+                Don't have an account?
+
+                <button
+                    type="button"
+                    onclick="showRegister()">
+
+                    Create Account
+
+                </button>
+
+            </p>
+
+        </div>
+
+
+        <!-- REGISTER -->
+
+        <div id="registerBox"
+             class="hidden">
+
+
+            <h2>Create Account 🚀</h2>
+
+            <p class="auth-subtitle">
+                Create your family budget account
+            </p>
+
+
+            <form id="registerForm">
+
+
+                <label>Full Name</label>
+
+                <div class="input-box">
+
+                    <i class="fa-solid fa-user"></i>
+
+                    <input
+                        type="text"
+                        id="registerName"
+                        placeholder="Enter your name"
+                        required>
+
+                </div>
+
+
+                <label>Email</label>
+
+                <div class="input-box">
+
+                    <i class="fa-solid fa-envelope"></i>
+
+                    <input
+                        type="email"
+                        id="registerEmail"
+                        placeholder="Enter your email"
+                        required>
+
+                </div>
+
+
+                <label>Password</label>
+
+                <div class="input-box">
+
+                    <i class="fa-solid fa-lock"></i>
+
+                    <input
+                        type="password"
+                        id="registerPassword"
+                        placeholder="Create password"
+                        minlength="4"
+                        required>
+
+                </div>
+
+
+                <label>Confirm Password</label>
+
+                <div class="input-box">
+
+                    <i class="fa-solid fa-lock"></i>
+
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        placeholder="Confirm password"
+                        minlength="4"
+                        required>
+
+                </div>
+
+
+                <button type="submit"
+                        class="auth-btn">
+
+                    Create Account
+
+                </button>
+
+
+            </form>
+
+
+            <p class="switch-text">
+
+                Already have an account?
+
+                <button
+                    type="button"
+                    onclick="showLogin()">
+
+                    Login
+
+                </button>
+
+            </p>
+
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+<script src="auth.js"></script>
+
+</body>
+
+</html>
